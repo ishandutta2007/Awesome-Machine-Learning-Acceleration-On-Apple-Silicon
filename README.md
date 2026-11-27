@@ -18,51 +18,38 @@ A curated list of top machine learning acceleration frameworks, Apple Silicon (M
 
 ## Table of Contents
 
-
-
+- [Sector Overview & Market Dynamics](#sector-overview--market-dynamics)
 - [SaaS/Hosted Platforms](#saashosted-platforms)
-
 - [Open-Source Equivalents & Tools](#open-source-equivalents--tools)
-
   - [Core Apple Silicon ML Frameworks & Metal/ANE Accelerators](#core-apple-silicon-ml-frameworks--metalane-accelerators)
-
   - [High-Speed Apple Silicon LLM Inference Engines](#high-speed-apple-silicon-llm-inference-engines)
-
   - [Cross-Platform Local Model Runners & Desktop AI Studios](#cross-platform-local-model-runners--desktop-ai-studios)
-
   - [Distributed Mac Clustering & Multi-Device Inference](#distributed-mac-clustering--multi-device-inference)
-
   - [Apple Silicon Fine-Tuning, Vision, Audio & Image Diffusion](#apple-silicon-fine-tuning-vision-audio--image-diffusion)
-
 - [Contributing](#contributing)
-
-
 
 ---
 
+## Sector Overview & Market Dynamics
 
+The global AI inference market is projected to reach approximately $117B–$132B in 2026, advancing at a 15–18% CAGR toward $300B+ by 2030 as enterprise spending transitions heavily from model training to production-scale serving. The market structure exhibits a dual dynamic: the foundational silicon and hyperscale cloud infrastructure layer is highly concentrated among a few dominant players (Apple, NVIDIA, major CSPs), whereas the application, desktop AI runtime, and edge-device acceleration tiers remain moderately to highly fragmented across innovative independent software developers and specialized cloud hosting providers.
+
+---
 
 ## SaaS/Hosted Platforms
 
+Commercial, cloud-hosted inference platforms, proprietary desktop wrappers, and managed Apple Silicon cloud infrastructure. Sorted by company size (valuation / revenue) in descending order.
 
-
-Commercial, cloud-hosted inference platforms, proprietary desktop wrappers, and managed Apple Silicon cloud infrastructure.
-
-
-
-* **[LM Studio](https://lmstudio.ai)** - Popular proprietary desktop studio for discovering, downloading, and running quantized GGUF and Apple Silicon MLX models locally with an OpenAI-compatible API.
-
-* **[Apple Private Cloud Compute (Apple Silicon Cloud)](https://apple.com)** - Apple's proprietary stateless cloud AI infrastructure built on custom Apple Silicon servers for large foundation model inference.
-
-* **[Ollama Cloud & Enterprise](https://ollama.com)** - Commercial hosted endpoints, model registry sync, and enterprise support complementing the open-source Ollama runtime.
-
-* **[vLLM Cloud / Red Hat AI Inference Server](https://redhat.com)** - Enterprise-supported cloud and hybrid deployments of vLLM with production SLAs and distributed scaling.
-
-* **[MacStadium / Scaleway Apple Silicon Cloud](https://macstadium.com)** - Managed bare-metal M-series Mac mini and Mac Studio cloud servers for remote MLX/Metal training, inference, and CI/CD.
-
-* **[Msty (Commercial Studio Features)](https://msty.app)** - Proprietary desktop AI workspace combining local Ollama/MLX execution with cloud model routing and knowledge stacks.
-
-* **[Backyard AI](https://backyard.ai)** - Commercial desktop and cloud-tethered local LLM application optimized for Apple Silicon with mobile device tethering.
+| Platform | Company Size (Valuation / Revenue) | Pricing (Starting Tier) | Free Tier Limits | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| **[Apple Private Cloud Compute](https://apple.com)** | **$5.15T+ Market Cap** ($478.8B FY26 Revenue) | Included with Apple Hardware & Apple Intelligence | **Free lifetime inclusion** for supported Apple hardware (iPhone 15 Pro+, M-series Macs & iPads); requires an eligible Apple device | Apple's proprietary stateless cloud AI infrastructure built on custom Apple Silicon data center servers for foundation model inference. |
+| **[vLLM Cloud / Red Hat AI Inference Server](https://redhat.com)** | **$220B+ Market Cap (IBM Parent)** ($6.5B+ Red Hat Revenue) | **$0.05 / hour per GPU** (Pay-as-you-go Azure/Cloud Marketplace add-on) | **60-day free trial** for Red Hat Enterprise Linux / OpenShift AI software evaluations; self-hosted open-source core engine is 100% free under Apache 2.0 | Enterprise-hardened, high-throughput model serving platform utilizing vLLM and Neural Magic runtimes with production SLAs and multi-node scaling. |
+| **[Scaleway Apple Silicon Cloud](https://scaleway.com)** | **$4.5B+ Valuation (Iliad Group)** ($10B+ Iliad Annual Revenue) | **€0.11 / hour (~€75 / month)** for Mac mini M1 (24-hour minimum allocation) | **No free trial for dedicated Apple Silicon hardware** (standard cloud platform trial promotions exclude bare-metal Mac hardware; minimum €2.64 24h charge) | Bare-metal Apple Silicon (M1/M2/M4) Mac mini cloud instances hosted in Tier III European data centers for continuous integration, MLX compilation, and model serving. |
+| **[Ollama Cloud & Enterprise](https://ollama.com)** | **$88M Total Funding Raised** (~$500M+ Est. Valuation) | **$20 / month** (Ollama Cloud Pro tier) | **Free forever plan** for local execution on developer machines with unlimited open-weight models, model registry pulling, and local CLI/API serving | Managed cloud registry sync, hosted remote accelerator endpoints, and enterprise security compliance complementing the open-source Ollama runtime. |
+| **[MacStadium](https://macstadium.com)** | **$68M Total Funding Raised** ($35M Est. Annual Revenue) | **$79 / month** for dedicated Apple Silicon Mac mini (month-to-month) | **No free tier or trial** on dedicated bare-metal Mac hardware; requires paid monthly lease with root access and unmetered 1Gbps uplink | Dedicated, enterprise-grade bare-metal Apple Silicon (Mac mini and Mac Studio) cloud hosting, virtualization (Orka), and remote GPU clusters. |
+| **[LM Studio](https://lmstudio.ai)** | **$19.3M Total Funding Raised** ($4.5M Est. ARR) | **$20 / month** (Bionic+ tier with hosted open-source models) | **Free forever plan** for local model execution (llama.cpp/MLX), offline voice transcription, LM Link device pairing for up to 5 devices, and basic web lookups | Popular desktop workspace and developer runtime for discovering, downloading, and executing quantized GGUF and MLX models with an OpenAI-compatible endpoint. |
+| **[Msty](https://msty.app)** | **Bootstrapped / Indie Private** (<$2M Est. ARR) | **$12.42 / month** ($149 / year billed annually for Msty Aurum / Studio) | **Free forever plan** with unlimited local offline model execution, local document chats/knowledge stacks, and Msty Nexus gateway with 1 managed machine | Local-first desktop AI workspace and gateway integrating local MLX/Ollama execution with multi-model side-by-side chats and privacy guardrails. |
+| **[Backyard AI](https://backyard.ai)** | **Early-Stage Seed (Ahoy Labs)** (<$1M Est. ARR) | **$12 / month** (Standard Cloud tier prior to platform sunset) | **Free tier limited to 300 messages / week** with standard cloud models and 16,384-token context window (service officially shut down) | Hybrid desktop and cloud character roleplay platform optimized for local Apple Silicon execution with mobile device tethering. |
 
 
 
