@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070913" />
+      <stop offset="50%" stop-color="#0e1326" />
+      <stop offset="100%" stop-color="#05070d" />
+    </linearGradient>
+
+    <!-- Glowing Accent Gradients -->
+    <linearGradient id="primaryGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.8" />
+    </linearGradient>
+
+    <linearGradient id="chipGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="35%" stop-color="#f8fafc" />
+      <stop offset="70%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+
+    <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe" />
+      <stop offset="100%" stop-color="#4facfe" />
+    </linearGradient>
+
+    <!-- Filters for Glow & Shadows -->
+    <filter id="glowEffect" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <!-- Subtle Circuit Grid Pattern -->
+    <pattern id="circuitGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#38bdf8" stroke-width="0.75" stroke-opacity="0.08" />
+      <circle cx="60" cy="0" r="1.5" fill="#818cf8" fill-opacity="0.2" />
+      <circle cx="0" cy="60" r="1.5" fill="#818cf8" fill-opacity="0.2" />
+    </pattern>
+
+    <style>
+      /* Dynamic Ambient Elements Animation */
+      @keyframes pulseOrb {
+        0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.35; }
+        50% { transform: scale(1.15) translate(-15px, 10px); opacity: 0.6; }
+      }
+      @keyframes pulseOrbRight {
+        0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.3; }
+        50% { transform: scale(1.2) translate(15px, -10px); opacity: 0.55; }
+      }
+      @keyframes circuitStream {
+        0% { stroke-dashoffset: 400; }
+        100% { stroke-dashoffset: 0; }
+      }
+      @keyframes chipGlow {
+        0%, 100% { filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.3)); }
+        50% { filter: drop-shadow(0 0 25px rgba(168, 85, 247, 0.6)); }
+      }
+      @keyframes floatBadge {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+      }
+
+      .bg-orb-1 {
+        transform-origin: 200px 100px;
+        animation: pulseOrb 8s ease-in-out infinite;
+      }
+      .bg-orb-2 {
+        transform-origin: 1000px 300px;
+        animation: pulseOrbRight 9s ease-in-out infinite;
+      }
+      .circuit-line {
+        stroke-dasharray: 60, 40;
+        animation: circuitStream 12s linear infinite;
+      }
+      .chip-core {
+        animation: chipGlow 5s ease-in-out infinite;
+      }
+      .pill-node {
+        animation: floatBadge 4s ease-in-out infinite;
+      }
+      .pill-delay-1 { animation-delay: 0.5s; }
+      .pill-delay-2 { animation-delay: 1.0s; }
+      .pill-delay-3 { animation-delay: 1.5s; }
+      .pill-delay-4 { animation-delay: 2.0s; }
+    </style>
+  </defs>
+
+  <!-- Deep Canvas Background -->
+  <rect width="1200" height="420" rx="16" fill="url(#bgGradient)" />
+  <rect width="1200" height="420" rx="16" fill="url(#circuitGrid)" />
+
+  <!-- Dynamic Ambient Glowing Orbs in Background -->
+  <g id="dynamic-ambient-layer">
+    <circle class="bg-orb-1" cx="220" cy="120" r="160" fill="#0284c7" filter="url(#glowEffect)" opacity="0.35" />
+    <circle class="bg-orb-2" cx="980" cy="280" r="180" fill="#7c3aed" filter="url(#glowEffect)" opacity="0.35" />
+    <circle cx="600" cy="380" r="140" fill="#38bdf8" filter="url(#glowEffect)" opacity="0.15" />
+  </g>
+
+  <!-- Animated Data Streams Across Canvas (Background Behind Text) -->
+  <g id="circuit-path-layer" opacity="0.6">
+    <path class="circuit-line" d="M 50,80 L 300,80 L 360,140 L 840,140 L 900,80 L 1150,80" fill="none" stroke="url(#primaryGlow)" stroke-width="1.8" />
+    <path class="circuit-line" d="M 50,340 L 280,340 L 340,280 L 860,280 L 920,340 L 1150,340" fill="none" stroke="url(#primaryGlow)" stroke-width="1.8" />
+  </g>
+
+  <!-- Central Visual Accents (Silicon Chip Silhouette) -->
+  <g class="chip-core" transform="translate(560, 28)">
+    <rect width="80" height="80" rx="16" fill="url(#chipGradient)" stroke="#38bdf8" stroke-width="1.5" />
+    <!-- Apple Silicon Apple Leaf & Architecture Nodes -->
+    <path d="M 600,56 C 592,48 596,40 596,40 C 596,40 588,44 584,52 C 580,60 584,66 584,66 C 584,66 592,66 600,56 Z" transform="translate(-560, -28)" fill="#38bdf8" />
+    <circle cx="28" cy="48" r="4" fill="#818cf8" />
+    <circle cx="52" cy="48" r="4" fill="#38bdf8" />
+    <circle cx="40" cy="62" r="4" fill="#c084fc" />
+    <line x1="28" y1="48" x2="40" y2="62" stroke="#818cf8" stroke-width="1.5" opacity="0.8" />
+    <line x1="52" y1="48" x2="40" y2="62" stroke="#38bdf8" stroke-width="1.5" opacity="0.8" />
+  </g>
+
+  <!-- FOREGROUND LAYER: Title, Subtitle, Tagline (Always Crisp and Unobscured) -->
+  <g id="foreground-text-layer">
+    <!-- Category Tag -->
+    <text x="600" y="142" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#38bdf8" opacity="0.95">
+      M1 / M2 / M3 / M4 / M5 ARCHITECTURES
+    </text>
+
+    <!-- Main Title -->
+    <text x="600" y="196" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.5" fill="url(#textGradient)" filter="url(#softGlow)">
+      Machine Learning Acceleration On Apple Silicon
+    </text>
+    <text x="600" y="196" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.5" fill="url(#textGradient)">
+      Machine Learning Acceleration On Apple Silicon
+    </text>
+
+    <!-- Subtitle -->
+    <text x="600" y="238" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#94a3b8">
+      Curated Frameworks, MLX &amp; Metal GPU Accelerators, Neural Engine (ANE) Compilers &amp; Mac Clusters
+    </text>
+
+    <!-- Dynamic Technology Pills (Positioned cleanly at bottom) -->
+    <g id="interactive-pills" transform="translate(0, 276)">
+      <!-- Pill 1: MLX & Swift -->
+      <g class="pill-node pill-delay-1" transform="translate(190, 0)">
+        <rect width="180" height="38" rx="19" fill="#1e293b" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.6" />
+        <circle cx="20" cy="19" r="6" fill="#38bdf8" />
+        <text x="34" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">Apple MLX &amp; Swift</text>
+      </g>
+
+      <!-- Pill 2: Metal Shaders & MPS -->
+      <g class="pill-node pill-delay-2" transform="translate(390, 0)">
+        <rect width="180" height="38" rx="19" fill="#1e293b" stroke="#818cf8" stroke-width="1" stroke-opacity="0.6" />
+        <circle cx="20" cy="19" r="6" fill="#818cf8" />
+        <text x="34" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">Metal GPU &amp; PyTorch</text>
+      </g>
+
+      <!-- Pill 3: Apple Neural Engine (ANE) -->
+      <g class="pill-node pill-delay-3" transform="translate(590, 0)">
+        <rect width="190" height="38" rx="19" fill="#1e293b" stroke="#c084fc" stroke-width="1" stroke-opacity="0.6" />
+        <circle cx="20" cy="19" r="6" fill="#c084fc" />
+        <text x="34" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">ANE &amp; CoreMLTools</text>
+      </g>
+
+      <!-- Pill 4: Distributed Mac Clusters -->
+      <g class="pill-node pill-delay-4" transform="translate(800, 0)">
+        <rect width="210" height="38" rx="19" fill="#1e293b" stroke="#34d399" stroke-width="1" stroke-opacity="0.6" />
+        <circle cx="20" cy="19" r="6" fill="#34d399" />
+        <text x="34" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">Distributed Mac Clusters</text>
+      </g>
+    </g>
+
+    <!-- Bottom Architecture Spec Line -->
+    <text x="600" y="380" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, monospace" font-size="12" fill="#64748b" letter-spacing="1.5">
+      UNIFIED MEMORY (UMA) • HARDWARE ACCELERATION • ZERO-COPY TENSOR ENGINE
+    </text>
+  </g>
+</svg>
